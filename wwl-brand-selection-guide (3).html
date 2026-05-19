@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWL Homes – Material & Brand Selection Guide</title>
+    <style>
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --bg-primary: #0f1014;
+            --bg-secondary: #1a1d24;
+            --text-light: #fffeff;
+            --text-medium: #d9d9d9;
+            --text-muted: #8a8d95;
+            --accent-bronze: #B8935A;
+            --accent-glow: #fffeff;
+            --divider: rgba(255, 254, 255, 0.1);
+            
+            --tier-good: rgba(140, 150, 160, 0.15);
+            --tier-better: rgba(184, 147, 90, 0.15);
+            --tier-best: rgba(255, 254, 255, 0.15);
+            
+            --serif: 'Cormorant', serif;
+            --sans: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg-primary);
+            color: var(--text-light);
+            overflow: hidden;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           MAIN LAYOUT STRUCTURE
+           ============================================ */
+        .presentation-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Left Navigation Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--divider);
+            padding: 40px 30px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        .sidebar-logo .brand-text {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            color: var(--text-light);
+        }
+
+        .sidebar-logo svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--text-light);
+        }
+
+        .chapter-nav {
+            list-style: none;
+        }
+
+        .chapter-nav li {
+            margin-bottom: 8px;
+        }
+
+        .chapter-nav a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: all 0.3s ease;
+            border-left: 2px solid transparent;
+        }
+
+        .chapter-nav a:hover {
+            color: var(--text-light);
+            border-left-color: var(--accent-bronze);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .chapter-nav a.active {
+            color: var(--text-light);
+            border-left-color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: 500;
+        }
+
+        /* Main Slide Area */
+        .slide-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 100px 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+
+        /* Slide Controls */
+        .slide-counter {
+            position: fixed;
+            top: 40px;
+            right: 100px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            z-index: 200;
+        }
+
+        /* ============================================
+           LOGO & DIVIDER ELEMENTS
+           ============================================ */
+        .slide-logo {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.8;
+        }
+
+        .slide-logo .brand-text {
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .slide-logo svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--text-light);
+            filter: drop-shadow(0 0 20px rgba(255, 254, 255, 0.3));
+        }
+
+        .divider-horizontal {
+            width: 100%;
+            height: 1px;
+            background: var(--divider);
+            margin: 40px 0;
+        }
+
+        .divider-vertical {
+            width: 1px;
+            height: 100%;
+            background: var(--divider);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        .slide-title {
+            font-family: var(--serif);
+            font-size: 84px;
+            font-weight: 400;
+            line-height: 1.05;
+            margin-bottom: 50px;
+            letter-spacing: -0.025em;
+            text-align: center;
+        }
+
+        .slide-subtitle {
+            font-family: var(--serif);
+            font-size: 58px;
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 35px;
+            text-align: center;
+            color: var(--text-medium);
+        }
+
+        .slide-description {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-medium);
+            max-width: 950px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: 64px;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 30px;
+            letter-spacing: -0.015em;
+        }
+
+        .section-intro {
+            font-size: 16px;
+            line-height: 1.85;
+            color: var(--text-medium);
+            max-width: 850px;
+            margin-bottom: 60px;
+        }
+
+        /* ============================================
+           COVER SLIDE STYLES
+           ============================================ */
+        .cover-slide {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .wwl-watermark {
+            position: absolute;
+            font-family: var(--serif);
+            font-size: 320px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.02);
+            letter-spacing: -0.05em;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            margin-top: 80px;
+        }
+
+        /* ============================================
+           TIER SYSTEM STYLES
+           ============================================ */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 70px;
+            margin-top: 90px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tier-card {
+            text-align: center;
+            padding: 50px 35px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tier-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .tier-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 40px rgba(255, 254, 255, 0.2);
+        }
+
+        .tier-label {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .tier-description {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-medium);
+        }
+
+        /* ============================================
+           BRAND COMPARISON LAYOUT
+           ============================================ */
+        .category-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .category-header {
+            margin-bottom: 40px;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            flex: 1;
+        }
+
+        .brand-tier-column {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brand-tier-column:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-tier-column.good { background: var(--tier-good); }
+        .brand-tier-column.better { background: var(--tier-better); }
+        .brand-tier-column.best { background: var(--tier-best); }
+
+        .tier-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .tier-symbol {
+            font-size: 24px;
+            margin-right: 10px;
+            opacity: 0.9;
+        }
+
+        .tier-name {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .brand-item {
+            margin-bottom: 35px;
+        }
+
+        .brand-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            letter-spacing: -0.01em;
+        }
+
+        .brand-description {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-medium);
+            margin-bottom: 12px;
+        }
+
+        .brand-benefits {
+            list-style: none;
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+
+        .brand-benefits li {
+            padding-left: 15px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .brand-benefits li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-bronze);
+        }
+
+        /* ============================================
+           IMAGE PLACEHOLDER
+           ============================================ */
+        .category-image {
+            width: 100%;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--divider);
+            border-radius: 4px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-style: italic;
+            overflow: hidden;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ============================================
+           PROJECT REFERENCE
+           ============================================ */
+        .project-reference {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(184, 147, 90, 0.08);
+            border-left: 3px solid var(--accent-bronze);
+            border-radius: 4px;
+        }
+
+        .project-reference-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-bronze);
+            margin-bottom: 6px;
+        }
+
+        .project-reference-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-medium);
+        }
+
+        /* ============================================
+           CLIENT SELECTION SUMMARY
+           ============================================ */
+        .selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+            max-height: calc(100vh - 450px);
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        /* Custom scrollbar for selection grid */
+        .selection-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .selection-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 4px;
+        }
+
+        .selection-grid::-webkit-scrollbar-thumb {
+            background: rgba(184, 147, 90, 0.4);
+            border-radius: 4px;
+        }
+
+        .selection-grid::-webkit-scrollbar-thumb:hover {
+            background: rgba(184, 147, 90, 0.6);
+        }
+
+        .selection-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 35px 40px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .selection-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .selection-card-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .selection-category-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .selection-category-number {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .selection-tiers {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .tier-option {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+        }
+
+        .tier-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .tier-option.selected {
+            background: rgba(184, 147, 90, 0.15);
+            border-color: var(--accent-bronze);
+            box-shadow: 0 0 25px rgba(184, 147, 90, 0.3);
+        }
+
+        .tier-option.selected .tier-option-icon {
+            background: var(--accent-bronze);
+            color: white;
+            box-shadow: 0 0 20px rgba(184, 147, 90, 0.5);
+        }
+
+        .tier-option-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tier-option-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-medium);
+            transition: all 0.3s ease;
+        }
+
+        .tier-option.selected .tier-option-label {
+            color: var(--text-light);
+        }
+
+        .selection-notes {
+            width: 100%;
+        }
+
+        .selection-notes-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .notes-input {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 12px 16px;
+            color: var(--text-light);
+            font-size: 14px;
+            font-family: var(--sans);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .notes-input:focus {
+            outline: none;
+            border-color: var(--accent-bronze);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(184, 147, 90, 0.1);
+        }
+
+        .notes-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .summary-actions {
+            margin-top: 70px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .action-button {
+            padding: 18px 45px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-light);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .action-button.primary {
+            background: var(--accent-bronze);
+            border-color: var(--accent-bronze);
+        }
+
+        .action-button.primary:hover {
+            background: #c9a368;
+            border-color: #c9a368;
+            box-shadow: 0 10px 40px rgba(184, 147, 90, 0.5);
+        }
+
+        .button-icon {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* Selection Summary Stats */
+        .selection-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--serif);
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--accent-bronze);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           NOTES & IMPORTANT INFO
+           ============================================ */
+        .important-notes {
+            max-width: 950px;
+            margin: 70px auto;
+            padding: 50px 55px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .notes-title {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: -0.01em;
+        }
+
+        .notes-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(184, 147, 90, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            font-size: 20px;
+        }
+
+        .notes-content {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-medium);
+        }
+
+        /* ============================================
+           SPECIFICATION DETAILS
+           ============================================ */
+        .spec-list {
+            margin-top: 25px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .spec-list li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+            color: var(--text-medium);
+        }
+
+        .spec-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-bronze);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           RESPONSIVE ADJUSTMENTS
+           ============================================ */
+        @media (max-width: 1400px) {
+            .slide {
+                padding: 60px 70px;
+            }
+            
+            .slide-title {
+                font-size: 60px;
+            }
+            
+            .section-title {
+                font-size: 48px;
+            }
+            
+            .selection-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .brands-grid {
+                gap: 30px;
+            }
+            
+            .tiers-grid {
+                gap: 40px;
+            }
+            
+            .selection-card {
+                padding: 30px 35px;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+
+        .mt-60 {
+            margin-top: 60px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar Styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* ============================================
+           PRINT STYLES
+           ============================================ */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .sidebar,
+            .slide-counter,
+            .summary-actions {
+                display: none;
+            }
+            
+            .slide-container {
+                width: 100%;
+            }
+            
+            .slide {
+                position: relative;
+                page-break-after: always;
+                opacity: 1;
+                transform: none;
+                pointer-events: all;
+                padding: 40px;
+            }
+            
+            .slide.active {
+                display: block;
+            }
+            
+            .selection-grid {
+                display: block;
+            }
+            
+            .selection-card {
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+                border: 2px solid #ddd;
+                background: #f9f9f9;
+            }
+            
+            .tier-option {
+                border: 2px solid #ddd;
+            }
+            
+            .tier-option.selected {
+                background: #e8dcc5;
+                border-color: #B8935A;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MAIN PRESENTATION CONTAINER -->
+    <div class="presentation-container">
+        
+        <!-- LEFT NAVIGATION SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="brand-text">WWL Homes</div>
+            </div>
+            
+            <nav>
+                <ul class="chapter-nav">
+                    <li><a href="#" data-slide="0" class="active">Cover</a></li>
+                    <li><a href="#" data-slide="1">How to Use This Guide</a></li>
+                    <li><a href="#" data-slide="2">The Three Tiers</a></li>
+                    <li><a href="#" data-slide="3">Important Notes</a></li>
+                    <li><a href="#" data-slide="4">Heat Pumps & Heating</a></li>
+                    <li><a href="#" data-slide="5">Ventilation & HRV</a></li>
+                    <li><a href="#" data-slide="6">Solar Panels</a></li>
+                    <li><a href="#" data-slide="7">Electrical Installation</a></li>
+                    <li><a href="#" data-slide="8">Smart Home Automation</a></li>
+                    <li><a href="#" data-slide="9">Windows & Glazing</a></li>
+                    <li><a href="#" data-slide="10">Exterior Doors</a></li>
+                    <li><a href="#" data-slide="11">Interior Doors</a></li>
+                    <li><a href="#" data-slide="12">Bathroom Fixtures</a></li>
+                    <li><a href="#" data-slide="13">Tiling</a></li>
+                    <li><a href="#" data-slide="14">Wood Flooring</a></li>
+                    <li><a href="#" data-slide="15">Kitchen Appliances</a></li>
+                    <li><a href="#" data-slide="16">Facade & Cladding</a></li>
+                    <li><a href="#" data-slide="17">Roofing Systems</a></li>
+                    <li><a href="#" data-slide="18">Garden & Irrigation</a></li>
+                    <li><a href="#" data-slide="19">Security & Access</a></li>
+                    <li><a href="#" data-slide="20">Selection Summary</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- SLIDE COUNTER -->
+        <div class="slide-counter">
+            <span id="current-slide">01</span> / <span id="total-slides">21</span>
+        </div>
+
+        <!-- MAIN SLIDE CONTAINER -->
+        <main class="slide-container">
+            
+            <!-- ============================================
+                 SLIDE 01: COVER
+                 ============================================ -->
+            <section class="slide active cover-slide" data-slide="0">
+                <div class="wwl-watermark">WWL</div>
+                
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="cover-content">
+                    <h1 class="slide-title">Material &<br>Brand Selection Guide</h1>
+                    
+                    <div class="divider-horizontal" style="max-width: 600px; margin: 50px auto;"></div>
+                    
+                    <p class="slide-description">
+                        Each category presents three tiers of vetted brands — Good, Better, and Best — so clients can align material choices with their budget and ambitions. All brands listed have been selected based on quality standards, European availability, service network, and compatibility with our construction methods.
+                    </p>
+                    
+                    <p class="slide-description" style="margin-top: 30px;">
+                        This guide is used alongside the project specification. Client selections can be recorded on the summary sheet at the back.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 02: HOW TO USE THIS GUIDE
+                 ============================================ -->
+            <section class="slide" data-slide="1">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div style="max-width: 900px; margin: 0 auto; margin-top: 120px;">
+                    <h2 class="section-title text-center">How to Use This Guide</h2>
+                    
+                    <div class="divider-horizontal"></div>
+                    
+                    <p class="slide-description" style="margin-bottom: 40px;">
+                        Bring this document to the client briefing meeting. Walk through each relevant category and note the client's preferred tier. Not every category needs a decision on day one — focus first on the systems that affect structural or rough-in work.
+                    </p>
+                    
+                    <div class="important-notes">
+                        <div class="notes-title">
+                            <div class="notes-icon">→</div>
+                            Priority Systems
+                        </div>
+                        <div class="notes-content">
+                            Specify these early as they must be finalized before walls are closed:
+                        </div>
+                        <ul class="spec-list">
+                            <li>Heat pump systems</li>
+                            <li>Ventilation & heat recovery</li>
+                            <li>Windows & exterior glazing</li>
+                            <li>Solar panel integration</li>
+                            <li>Electrical distribution</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 03: THE THREE TIERS
+                 ============================================ -->
+            <section class="slide" data-slide="2">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div style="margin-top: 120px;">
+                    <h2 class="section-title text-center">The Three Tiers</h2>
+                    
+                    <div class="tiers-grid">
+                        <!-- GOOD TIER -->
+                        <div class="tier-card">
+                            <div class="tier-icon">✓</div>
+                            <div class="tier-label">✓ Good</div>
+                            <p class="tier-description">
+                                Certified quality, solid warranty, widely available across European markets. Excellent long-term reliability.
+                            </p>
+                        </div>
+                        
+                        <!-- BETTER TIER -->
+                        <div class="tier-card">
+                            <div class="tier-icon">✦</div>
+                            <div class="tier-label">✦ Better</div>
+                            <p class="tier-description">
+                                Elevated specification — better efficiency, design detail, and longer expected service life.
+                            </p>
+                        </div>
+                        
+                        <!-- BEST TIER -->
+                        <div class="tier-card">
+                            <div class="tier-icon">★</div>
+                            <div class="tier-label">★ Best</div>
+                            <p class="tier-description">
+                                Premium European and global brands, flagship products, full smart integration, and bespoke options.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 04: IMPORTANT NOTES
+                 ============================================ -->
+            <section class="slide" data-slide="3">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div style="max-width: 900px; margin: 0 auto; margin-top: 120px;">
+                    <h2 class="section-title text-center">Important Notes</h2>
+                    
+                    <div class="divider-horizontal"></div>
+                    
+                    <div class="important-notes">
+                        <div class="notes-icon">◉</div>
+                        <div class="notes-content" style="margin-bottom: 25px;">
+                            <strong>Nothing on this list is a poor choice.</strong> Every brand has been vetted — the tiers reflect investment level and finish depth, not quality failure risk.
+                        </div>
+                        
+                        <div class="notes-content" style="margin-bottom: 25px;">
+                            Mixing tiers across categories is common and sensible — e.g. Best-tier windows with Better-tier appliances.
+                        </div>
+                        
+                        <div class="notes-content">
+                            Brands marked <strong>📍 Used in:</strong> reference actual projects where we have installation and maintenance experience.
+                        </div>
+                    </div>
+                    
+                    <p class="slide-description" style="margin-top: 50px; text-align: center; font-style: italic;">
+                        This document is updated periodically. Always check the version date before a client meeting.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 05: HEAT PUMPS & HEATING
+                 ============================================ -->
+            <section class="slide" data-slide="4">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Heat Pumps & Heating</h2>
+                        <p class="section-intro">
+                            The central system for heating, hot water, and summer cooling. All brands support underfloor heating circuits and provide reliable year-round climate control.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Daikin</h3>
+                                <p class="brand-description">Japanese reliability, widely serviced across Europe. Excellent air-to-water range.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Atlantic</h3>
+                                <p class="brand-description">French brand, strong in mid-range residential. Good price-performance ratio.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Vaillant</h3>
+                                <p class="brand-description">German engineering, aroTHERM+ series highly rated for cold climates. Quiet operation.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Nibe</h3>
+                                <p class="brand-description">Swedish specialist. Ground-source leader, ideal for geothermal installations.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Viessmann</h3>
+                                <p class="brand-description">Top-tier German brand. Vitocal series — premium efficiency, 10-yr warranty option.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Bosch Thermotechnik</h3>
+                                <p class="brand-description">Compress 7000i AW — flagship air-water. Smart grid ready, app-controlled.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- IMAGE PLACEHOLDER -->
+                    <div class="category-image">
+                        <!-- <img src="images/heat-pumps.jpg" alt="Heat Pump Installation"> -->
+                        <span>images/heat-pumps.jpg</span>
+                    </div>
+                    
+                    <!-- PROJECT REFERENCE -->
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Bosch heat pump + Blauberg HRV system</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 06: VENTILATION & HEAT RECOVERY
+                 ============================================ -->
+            <section class="slide" data-slide="5">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Ventilation & Heat Recovery</h2>
+                        <p class="section-intro">
+                            Provides continuous fresh air while recovering up to 95% of heat from exhaust air. Essential for airtight, low-energy buildings.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Systemair</h3>
+                                <p class="brand-description">Swedish manufacturer. SAVE series covers most residential applications reliably.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Komfovent</h3>
+                                <p class="brand-description">Lithuanian brand, strong regional support, solid mid-range units.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Blauberg</h3>
+                                <p class="brand-description">UNIO series — compact, very quiet, integrated controls. Used in Mārupe project.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Dantherm</h3>
+                                <p class="brand-description">Danish precision, HCV series — excellent for larger floor areas.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Zehnder</h3>
+                                <p class="brand-description">Swiss standard-setter. ComfoAir Q — gold standard for luxury residential, app-integrated.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Nilan</h3>
+                                <p class="brand-description">Danish all-in-one: combines HRV + heat pump in one unit. Ideal for plus-energy houses.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/ventilation.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Blauberg UNIO series</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 07: SOLAR PANELS
+                 ============================================ -->
+            <section class="slide" data-slide="6">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Solar Panels (PV)</h2>
+                        <p class="section-intro">
+                            Roof-mounted photovoltaic panels generating on-site electricity. A 15 kW system is standard for a 280–300 m² plus-energy home.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Longi Solar</h3>
+                                <p class="brand-description">World's largest mono-Si manufacturer. Hi-MO6 series — solid Tier 1 choice.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">JA Solar</h3>
+                                <p class="brand-description">Reliable Tier 1 Chinese brand. JAM72 series widely used in residential.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Q Cells</h3>
+                                <p class="brand-description">Korean-German. Q.PEAK DUO — premium efficiency, strong EU warranty support.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Jinko Solar</h3>
+                                <p class="brand-description">Tiger Neo series — N-type cells, top efficiency for space-limited roofs.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">SunPower (Maxeon)</h3>
+                                <p class="brand-description">Highest efficiency on market (22.8%). 40-year cell warranty. For discerning clients.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">REC Group</h3>
+                                <p class="brand-description">Norwegian brand, Alpha Pure-R — premium aesthetics (all-black), top bifacial output.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/solar-panels.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">15 kW system, panels not visually noticeable from street</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 08: ELECTRICAL INSTALLATION
+                 ============================================ -->
+            <section class="slide" data-slide="7">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Electrical Installation</h2>
+                        <p class="section-intro">
+                            Consumer unit, circuit breakers, cabling, outlets, and switches. All projects use hidden cable runs; surface conduit is not used.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hager</h3>
+                                <p class="brand-description">French-German. Vetrix board range — clean, reliable, good installer support.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Eaton</h3>
+                                <p class="brand-description">US brand, xEffect series — widely available, solid warranty.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Schneider Electric</h3>
+                                <p class="brand-description">Acti9 distribution + Unica switches. European market leader, premium aesthetics.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">ABB</h3>
+                                <p class="brand-description">System pro M compact — modular, space-efficient, excellent for smart home integration.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Legrand</h3>
+                                <p class="brand-description">Arteor / Céliane switch range — design-forward. Used in luxury hospitality worldwide.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Siemens</h3>
+                                <p class="brand-description">SENTRON board range — industrial-grade precision in residential application.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/electrical.jpg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 09: SMART HOME & AUTOMATION
+                 ============================================ -->
+            <section class="slide" data-slide="8">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Smart Home & Automation</h2>
+                        <p class="section-intro">
+                            Controls lighting, blinds, climate, security, and energy monitoring from a single interface. Wired KNX is always preferable to wireless in new-build.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Somfy</h3>
+                                <p class="brand-description">French specialist. TaHoma hub — strong blinds/shutter control, easy app setup.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Fibaro</h3>
+                                <p class="brand-description">Polish brand. Z-Wave based, good for retrofit or budget new-build.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Loxone</h3>
+                                <p class="brand-description">Austrian system. Miniserver — excellent all-in-one, great UX, strong installer network.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Homematic IP</h3>
+                                <p class="brand-description">German. Wired + wireless hybrid — good for projects with partial smart integration.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">KNX Ecosystem</h3>
+                                <p class="brand-description">Open European standard. Brands: Jung, Gira, Berker. Future-proof, brand-agnostic, full integration.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Siemens Desigo CC</h3>
+                                <p class="brand-description">Commercial-grade brought to residential. Full BMS — energy, HVAC, lighting, security unified.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/smart-home.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Smart home block: remote control, sensors, video intercom</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 10: WINDOWS & EXTERIOR GLAZING
+                 ============================================ -->
+            <section class="slide" data-slide="9">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Windows & Exterior Glazing</h2>
+                        <p class="section-intro">
+                            Triple glazing is standard in all our projects (Uw ≤0.8 W/m²K). The primary decision is frame material — this determines aesthetics, maintenance commitment, and price range.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">PVC</h3>
+                                <p class="brand-description">Lowest maintenance, excellent thermal performance, most competitive price. Wide colour range via foil wrapping.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">PVC / Alu Hybrid</h3>
+                                <p class="brand-description">PVC core with aluminium exterior shell. No painting, weather-resistant outside, warm inside.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Timber / Alu Composite</h3>
+                                <p class="brand-description">Warm timber interior, aluminium exterior cladding. Zero exterior maintenance, beautiful inside. Our most specified option for premium residential.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Aluminium (standard thermal break)</h3>
+                                <p class="brand-description">Slim sightlines, architectural look. Good for large fixed glazing.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Our Own Wooden Windows</h3>
+                                <p class="brand-description">Manufactured in our Kalnciems factory. Solid engineered timber, CNC precision, custom sizing. Full control over quality, lead time, and finish. Preferred choice where factory supply is feasible.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Aluminium (high-performance / Passivhaus)</h3>
+                                <p class="brand-description">Minimal sightlines, maximum glass area. Passivhaus-certified systems for plus-energy projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/windows.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Large panoramic lift-slide systems; WWL factory wooden windows available for next phase</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 11: EXTERIOR DOORS
+                 ============================================ -->
+            <section class="slide" data-slide="10">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Exterior Doors</h2>
+                        <p class="section-intro">
+                            Main entrance and secondary exterior doors. Specify security class (RC2 minimum for residential), thermal break, and finish.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hormann</h3>
+                                <p class="brand-description">German standard. ThermoPro series — robust, well-insulated, wide range of finishes.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Weru</h3>
+                                <p class="brand-description">German-made. Solid thermal performance, clean lines, good regional availability.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Internorm</h3>
+                                <p class="brand-description">HS 330 — matches their window system perfectly for a unified facade aesthetic.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Pirnar</h3>
+                                <p class="brand-description">Slovenian premium brand. Aluminium pivot and flush doors — design-forward, RC3 option.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Oikos</h3>
+                                <p class="brand-description">Italian luxury. Tekno series — architect-specified, bespoke sizing, security class RC4.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Anyway Doors</h3>
+                                <p class="brand-description">Belgian. Flush-to-wall frameless pivot systems — invisible installation for Best-tier interiors.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/exterior-doors.jpg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 12: INTERIOR DOORS
+                 ============================================ -->
+            <section class="slide" data-slide="11">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Interior Doors</h2>
+                        <p class="section-intro">
+                            Floor-to-ceiling doors are standard. Specify hardware finish (matte black, brushed brass, stainless) and whether concealed-frame (hidden architrave) is required.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Masonite</h3>
+                                <p class="brand-description">International standard. Solid core, wide range of veneer finishes, reliable lead times.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Swedoor</h3>
+                                <p class="brand-description">Scandinavian. Clean profiles, good MDF and veneer options for painted interiors.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Garofoli</h3>
+                                <p class="brand-description">Italian. System+ collection — concealed frame options, strong veneer quality.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Barausse</h3>
+                                <p class="brand-description">Italian. Pivot + sliding range — great for open-plan layouts.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Lualdi</h3>
+                                <p class="brand-description">Milanese design icon. Bespoke floor-to-ceiling panels — used in luxury hotels and villas.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Rimadesio</h3>
+                                <p class="brand-description">Italian. Zenit system — full-height glass + wood panels, doubles as sliding partition walls.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/interior-doors.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Floor-to-ceiling interior doors with concealed frames</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 13: BATHROOM FIXTURES
+                 ============================================ -->
+            <section class="slide" data-slide="12">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Bathroom Fixtures & Sanitary Ware</h2>
+                        <p class="section-intro">
+                            WC, basin, bathtub, shower tray/wetroom, and all tapware. Specify flush mounting (concealed cistern) as standard. Japanese auto-WC offered at Better and Best tiers.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Grohe</h3>
+                                <p class="brand-description">German benchmark. Eurostyle/Essence range — excellent warranty, widely available parts.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Ideal Standard</h3>
+                                <p class="brand-description">Belgian brand. Connect Air series — clean European design, good contractor pricing.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hansgrohe</h3>
+                                <p class="brand-description">German. RainSelect shower systems, Axor designer collections. Quiet thermostatic valves.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Duravit</h3>
+                                <p class="brand-description">German. Architec + Happy D.2 — clean lines, deep baths, strong designer collaborations.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Geberit</h3>
+                                <p class="brand-description">Swiss infrastructure + Italian Ceramica Sanitaria. AquaClean auto-WC — flagship specification.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Toto</h3>
+                                <p class="brand-description">Japanese. Washlet series — auto-open lid, heated seat, bidet, water-saving flush. Used in Mārupe.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/bathroom-fixtures.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Toto Japanese auto-WC, tropical shower, anti-fog mirrors</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 14: BATHROOM & KITCHEN TILING
+                 ============================================ -->
+            <section class="slide" data-slide="13">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Bathroom & Kitchen Tiling</h2>
+                        <p class="section-intro">
+                            Large-format tiles (600×600 minimum; 1200×600 preferred for luxury) reduce grout lines and read as more premium. Specify slip resistance (R10 minimum for wet areas) and rectified edges.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Marazzi</h3>
+                                <p class="brand-description">Italian volume manufacturer. Mystone + Sistem N series — reliable quality, broad colour range.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Cerrad</h3>
+                                <p class="brand-description">Polish. Strong value. Good large-format rectified tile range for bathrooms.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Fioranese</h3>
+                                <p class="brand-description">Italian. Mineral Chic + Grès Émotion — designer textures, authentic stone looks.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Porcelanosa</h3>
+                                <p class="brand-description">Spanish. Rodano series — polished concrete and marble-effect, popular in luxury residential.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Florim</h3>
+                                <p class="brand-description">Italian. Boost and Stone Talk ranges — ultra-large slabs (1600×3200), book-matching available.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Lapitec</h3>
+                                <p class="brand-description">Italian sintered stone. Full-body colour, used for floors, walls, and worktops — seamless look.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/tiling.jpg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 15: WOOD FLOORING
+                 ============================================ -->
+            <section class="slide" data-slide="14">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Wood Flooring (Parquet & Engineered)</h2>
+                        <p class="section-intro">
+                            Engineered hardwood is standard — more dimensionally stable than solid wood over underfloor heating. Specify species, plank width (wider = more premium), and surface treatment.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Karelia</h3>
+                                <p class="brand-description">Finnish. Three-layer engineered — good stability, broad species range including oak and walnut.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Tarkett</h3>
+                                <p class="brand-description">Swedish. Shade series — durable, good for family homes, easy to maintain.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Boen</h3>
+                                <p class="brand-description">Norwegian. Oak Animoso/Espressivo — wide plank (138–209mm), live natural edge options.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Quick-Step</h3>
+                                <p class="brand-description">Belgian. Variano collection — engineered herringbone and wide-plank, strong in Benelux market.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Dinesen</h3>
+                                <p class="brand-description">Danish. Douglas fir and oak planks up to 7m long, 400mm wide. The ultimate specification.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hakwood</h3>
+                                <p class="brand-description">Dutch. Custom-milled, fumed, and smoked finishes — specified for interior design projects worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/wood-flooring.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Wide-plank engineered oak throughout living areas</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 16: KITCHEN APPLIANCES
+                 ============================================ -->
+            <section class="slide" data-slide="15">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Kitchen Appliances</h2>
+                        <p class="section-intro">
+                            Specify at interior design stage to allow for cutout and electrical/plumbing rough-in. Induction hob is standard; integrated ventilation (downdraft or ceiling extract) preferred for open-plan layouts.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Bosch</h3>
+                                <p class="brand-description">German. Series 6/8 — dependable, widely serviced, strong feature set for the price.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">AEG</h3>
+                                <p class="brand-description">Swedish-German. ComfortLift dishwasher, ProCombi ovens — good mid-range specification.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Siemens</h3>
+                                <p class="brand-description">Studio Line series — sleek handleless aesthetic, iQ700 smart functions, good Bosch Group warranty.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Smeg</h3>
+                                <p class="brand-description">Italian. Dolce Stil Novo — designer-forward, strong visual statement in open-plan kitchens.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Miele</h3>
+                                <p class="brand-description">German. Generation 7000 — quietest dishwasher on market, 20-yr appliance lifespan claim.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Gaggenau</h3>
+                                <p class="brand-description">German. Architect-specified. Modular 400 series — professional-grade, used in Michelin restaurants.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/kitchen-appliances.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Double-door refrigerator, wine cabinet, built-in kitchen</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 17: FACADE & EXTERIOR CLADDING
+                 ============================================ -->
+            <section class="slide" data-slide="16">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Facade & Exterior Cladding</h2>
+                        <p class="section-intro">
+                            Sets the visual identity of the building. Our projects combine two or more materials for facade articulation. Specify fixings (concealed preferred), ventilated cavity (mandatory for timber), and surface treatment.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Cembrit</h3>
+                                <p class="brand-description">Danish. Fibre cement boards — low maintenance, wide colour range, good durability in Baltic climate.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Equitone</h3>
+                                <p class="brand-description">Belgian. Raw fibre cement panels — honest material aesthetic, popular in contemporary residential.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Trespa</h3>
+                                <p class="brand-description">Dutch. Meteon panels — HPL surface, 10-yr warranty, very clean sharp-edged aesthetic.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Swisspearl</h3>
+                                <p class="brand-description">Swiss. Fibre cement — premium texture and colour depth, certified low-emission.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Kebony</h3>
+                                <p class="brand-description">Norwegian modified wood. No maintenance, deep brown tone, silver-grey patina over time.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Prodema</h3>
+                                <p class="brand-description">Spanish. ProdEX natural wood panels — UV-stable, used in museum and high-end residential facades.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/facade-cladding.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Wood cladding combined with fibre cement panels (dark palette)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 18: ROOFING & WATERPROOFING
+                 ============================================ -->
+            <section class="slide" data-slide="17">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Roofing & Waterproofing</h2>
+                        <p class="section-intro">
+                            Flat roof (PVC membrane) is standard in our contemporary projects. Specify insulation thickness (target U ≤0.12 W/m²K), drainage falls, and compatibility with roof terrace or green roof if planned.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">BMI (Icopal)</h3>
+                                <p class="brand-description">UK-Danish. Rhepanol PVC membrane — widely available, strong contractor network in Baltic and Benelux.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Protan</h3>
+                                <p class="brand-description">Norwegian. SE membrane — robust in cold climates, good track record in Scandinavian residential.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Sika Sarnafil</h3>
+                                <p class="brand-description">Swiss. S327 membrane — 30-yr warranty option, certified for solar panel ballast systems.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Soprema</h3>
+                                <p class="brand-description">French. ALSAN resin + SBS membrane — hybrid approach, excellent for complex roof geometries.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Firestone</h3>
+                                <p class="brand-description">US/Belgian. EPDM RubberGard — longest proven lifespan on market. Premium choice for flat roofs.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Bauder</h3>
+                                <p class="brand-description">German. Thermoplan warm roof system — full integrated system from insulation to membrane.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/roofing.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">PVC membrane flat roof</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 19: GARDEN, IRRIGATION & OUTDOOR LIGHTING
+                 ============================================ -->
+            <section class="slide" data-slide="18">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Garden, Irrigation & Outdoor Lighting</h2>
+                        <p class="section-intro">
+                            Automatic irrigation is standard in our village projects. Specify zoning (lawn / shrubs / trees separate), soil sensor integration, and smart controller.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Gardena</h3>
+                                <p class="brand-description">German. Smart system — easy install, app-controlled, good for standard residential gardens.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Claber</h3>
+                                <p class="brand-description">Italian. Solid mid-range drip and sprinkler systems. Good for compact gardens.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hunter Industries</h3>
+                                <p class="brand-description">US professional. Pro-C controller + PGP rotors — contractor-grade reliability, smart integrations.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Orbit B-Hyve</h3>
+                                <p class="brand-description">US. Smart controller with soil sensor and weather data — reduces water use by up to 30%.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Rain Bird</h3>
+                                <p class="brand-description">US benchmark for commercial/luxury residential. ESP-TM2 — full zone control, integrates with KNX.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">iGuzzini</h3>
+                                <p class="brand-description">Italian. Outdoor architectural lighting — ground spots, wall washers. Specified on luxury villas worldwide.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/garden-irrigation.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Automatic irrigation system with sensor spike</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 20: SECURITY & ACCESS CONTROL
+                 ============================================ -->
+            <section class="slide" data-slide="19">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div class="category-content">
+                    <div class="category-header">
+                        <h2 class="section-title">Security & Access Control</h2>
+                        <p class="section-intro">
+                            CCTV, alarm system, smart intercom/video doorbell, and gate automation. Specify at rough-in stage — cable routes must be planned before walls are closed.
+                        </p>
+                    </div>
+                    
+                    <div class="brands-grid">
+                        <!-- GOOD -->
+                        <div class="brand-tier-column good">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✓</span>
+                                <span class="tier-name">Good</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Ajax Systems</h3>
+                                <p class="brand-description">Ukrainian. Wireless alarm + sensors — fast install, strong EU market presence, app-controlled.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Hikvision</h3>
+                                <p class="brand-description">Chinese. ColorVu cameras — excellent image quality for the price, widely used in residential.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BETTER -->
+                        <div class="brand-tier-column better">
+                            <div class="tier-header">
+                                <span class="tier-symbol">✦</span>
+                                <span class="tier-name">Better</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Dahua</h3>
+                                <p class="brand-description">Chinese. Full HD + AI detection — step up from entry, good integration with smart home hubs.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Urmet</h3>
+                                <p class="brand-description">Italian. Video intercom specialist — clean design, used in luxury apartment buildings across EU.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- BEST -->
+                        <div class="brand-tier-column best">
+                            <div class="tier-header">
+                                <span class="tier-symbol">★</span>
+                                <span class="tier-name">Best</span>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Bosch Security</h3>
+                                <p class="brand-description">German. Solution 6000 — certified for insurance-grade residential, strong encryption.</p>
+                            </div>
+                            
+                            <div class="brand-item">
+                                <h3 class="brand-name">Axis Communications</h3>
+                                <p class="brand-description">Swedish. ARTPEC chip cameras — best image quality available, used in embassies and museums.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-image">
+                        <span>images/security.jpg</span>
+                    </div>
+                    
+                    <div class="project-reference">
+                        <div class="project-reference-label">📍 Used in Mārupe Village</div>
+                        <div class="project-reference-text">Smart video intercom records visitors, calls owner remotely</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 SLIDE 21: CLIENT SELECTION SUMMARY
+                 ============================================ -->
+            <section class="slide" data-slide="20">
+                <div class="slide-logo">
+                    <div class="brand-text">WWL Homes</div>
+                </div>
+                
+                <div style="max-width: 1200px; margin: 0 auto; margin-top: 80px;">
+                    <h2 class="section-title text-center" style="margin-bottom: 20px;">Client Selection Summary</h2>
+                    
+                    <p class="slide-description" style="margin-bottom: 60px;">
+                        Mark your preferred tier for each category. Selections save automatically and can be exported or printed.
+                    </p>
+                    
+                    <div class="selection-grid" id="selection-grid">
+                        <!-- Dynamically generated selection cards -->
+                    </div>
+                    
+                    <div class="summary-actions">
+                        <button class="action-button" onclick="clearAllSelections()">
+                            <span class="button-icon">↺</span>
+                            Clear All
+                        </button>
+                        <button class="action-button" onclick="printSummary()">
+                            <span class="button-icon">⎙</span>
+                            Print Summary
+                        </button>
+                        <button class="action-button primary" onclick="exportSummary()">
+                            <span class="button-icon">⬇</span>
+                            Export as PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT - PRESENTATION LOGIC
+         ============================================ -->
+    <script>
+        // Initialize
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        
+        // Category data for selection summary
+        const categories = [
+            'Heat Pumps & Heating',
+            'Ventilation & HRV',
+            'Solar Panels (PV)',
+            'Electrical Installation',
+            'Smart Home & Automation',
+            'Windows & Exterior Glazing',
+            'Exterior Doors',
+            'Interior Doors',
+            'Bathroom Fixtures & Sanitary Ware',
+            'Bathroom & Kitchen Tiling',
+            'Wood Flooring',
+            'Kitchen Appliances',
+            'Facade & Exterior Cladding',
+            'Roofing & Waterproofing',
+            'Garden, Irrigation & Outdoor Lighting',
+            'Security & Access Control'
+        ];
+        
+        // Initialize selection summary table
+        function initializeSelectionTable() {
+            const grid = document.getElementById('selection-grid');
+            if (!grid) return;
+            
+            // Load saved selections from localStorage
+            const savedSelections = JSON.parse(localStorage.getItem('wwl-selections') || '{}');
+            
+            categories.forEach((category, index) => {
+                const categoryId = `category-${index}`;
+                const saved = savedSelections[categoryId] || { tier: null, notes: '' };
+                
+                const card = document.createElement('div');
+                card.className = 'selection-card';
+                card.innerHTML = `
+                    <div class="selection-card-header">
+                        <div class="selection-category-number">${String(index + 1).padStart(2, '0')}</div>
+                        <div class="selection-category-name">${category}</div>
+                    </div>
+                    
+                    <div class="selection-tiers">
+                        <div class="tier-option ${saved.tier === 'good' ? 'selected' : ''}" 
+                             data-category="${categoryId}" 
+                             data-tier="good"
+                             onclick="toggleTier('${categoryId}', 'good')">
+                            <div class="tier-option-icon">✓</div>
+                            <div class="tier-option-label">Good</div>
+                        </div>
+                        
+                        <div class="tier-option ${saved.tier === 'better' ? 'selected' : ''}" 
+                             data-category="${categoryId}" 
+                             data-tier="better"
+                             onclick="toggleTier('${categoryId}', 'better')">
+                            <div class="tier-option-icon">✦</div>
+                            <div class="tier-option-label">Better</div>
+                        </div>
+                        
+                        <div class="tier-option ${saved.tier === 'best' ? 'selected' : ''}" 
+                             data-category="${categoryId}" 
+                             data-tier="best"
+                             onclick="toggleTier('${categoryId}', 'best')">
+                            <div class="tier-option-icon">★</div>
+                            <div class="tier-option-label">Best</div>
+                        </div>
+                    </div>
+                    
+                    <div class="selection-notes">
+                        <label class="selection-notes-label">Notes</label>
+                        <input 
+                            type="text" 
+                            class="notes-input" 
+                            placeholder="Brand preferences, special requirements..." 
+                            value="${saved.notes}"
+                            onchange="saveNotes('${categoryId}', this.value)"
+                        />
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+            
+            updateSelectionStats();
+        }
+        
+        // Toggle tier selection (allows unchecking)
+        function toggleTier(categoryId, tier) {
+            const tierOption = event.currentTarget;
+            const isCurrentlySelected = tierOption.classList.contains('selected');
+            
+            // Find all tier options in this card
+            const card = tierOption.closest('.selection-card');
+            const allTiers = card.querySelectorAll('.tier-option');
+            
+            // Remove selection from all tiers
+            allTiers.forEach(option => option.classList.remove('selected'));
+            
+            // If it wasn't selected, select it now (allows unchecking)
+            if (!isCurrentlySelected) {
+                tierOption.classList.add('selected');
+                saveSelection(categoryId, tier);
+            } else {
+                // If it was selected, uncheck it
+                saveSelection(categoryId, null);
+            }
+            
+            updateSelectionStats();
+        }
+        
+        // Update selection statistics
+        function updateSelectionStats() {
+            const selections = JSON.parse(localStorage.getItem('wwl-selections') || '{}');
+            const totalCategories = categories.length;
+            let selectedCount = 0;
+            
+            Object.values(selections).forEach(selection => {
+                if (selection.tier) selectedCount++;
+            });
+            
+            // You can display stats if desired
+            // For now, this is a placeholder for future enhancement
+        }
+        
+        // Save selection to localStorage
+        function saveSelection(categoryId, tier) {
+            const selections = JSON.parse(localStorage.getItem('wwl-selections') || '{}');
+            if (!selections[categoryId]) {
+                selections[categoryId] = {};
+            }
+            selections[categoryId].tier = tier;
+            localStorage.setItem('wwl-selections', JSON.stringify(selections));
+        }
+        
+        // Save notes
+        function saveNotes(categoryId, notes) {
+            const selections = JSON.parse(localStorage.getItem('wwl-selections') || '{}');
+            if (!selections[categoryId]) {
+                selections[categoryId] = {};
+            }
+            selections[categoryId].notes = notes;
+            localStorage.setItem('wwl-selections', JSON.stringify(selections));
+        }
+        
+        // Clear all selections
+        function clearAllSelections() {
+            if (confirm('Are you sure you want to clear all selections?')) {
+                localStorage.removeItem('wwl-selections');
+                initializeSelectionTable();
+            }
+        }
+        
+        // Print summary
+        function printSummary() {
+            window.print();
+        }
+        
+        // Export summary (simplified - in production would use a library like jsPDF)
+        function exportSummary() {
+            const selections = JSON.parse(localStorage.getItem('wwl-selections') || '{}');
+            
+            let text = 'WWL HOMES - MATERIAL & BRAND SELECTION SUMMARY\n';
+            text += '═'.repeat(70) + '\n\n';
+            text += `Generated: ${new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            })}\n\n`;
+            text += '─'.repeat(70) + '\n\n';
+            
+            let selectedCount = 0;
+            
+            categories.forEach((category, index) => {
+                const categoryId = `category-${index}`;
+                const selection = selections[categoryId];
+                
+                text += `${String(index + 1).padStart(2, '0')}. ${category.toUpperCase()}\n`;
+                
+                if (selection && selection.tier) {
+                    text += `    ✓ Selected Tier: ${selection.tier.toUpperCase()}\n`;
+                    selectedCount++;
+                } else {
+                    text += `    ○ Not yet selected\n`;
+                }
+                
+                if (selection && selection.notes) {
+                    text += `    Notes: ${selection.notes}\n`;
+                }
+                
+                text += '\n';
+            });
+            
+            text += '─'.repeat(70) + '\n';
+            text += `\nSelection Progress: ${selectedCount}/${categories.length} categories completed\n`;
+            text += `Completion: ${Math.round((selectedCount / categories.length) * 100)}%\n`;
+            
+            // Create downloadable file
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `WWL-Selection-Summary-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Show success message
+            showNotification('Selection summary exported successfully!');
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(184, 147, 90, 0.95);
+                color: white;
+                padding: 25px 50px;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+                z-index: 10000;
+                animation: fadeInOut 2.5s ease;
+            `;
+            notification.textContent = message;
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInOut {
+                    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+                    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+                }
+            `;
+            
+            document.head.appendChild(style);
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+                document.head.removeChild(style);
+            }, 2500);
+        }
+        
+        // Update counter display
+        function updateCounter() {
+            document.getElementById('current-slide').textContent = String(currentSlide + 1).padStart(2, '0');
+            document.getElementById('total-slides').textContent = String(totalSlides).padStart(2, '0');
+        }
+        
+        // Navigate to specific slide
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            
+            // Remove active class from current slide
+            document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+            document.querySelectorAll('.chapter-nav a')[currentSlide].classList.remove('active');
+            
+            // Set new current slide
+            currentSlide = index;
+            
+            // Add active class to new slide
+            document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+            document.querySelectorAll('.chapter-nav a')[currentSlide].classList.add('active');
+            
+            // Update counter
+            updateCounter();
+        }
+        
+        // Next slide
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+        
+        // Previous slide
+        function prevSlide() {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+        
+        // Chapter navigation clicks
+        document.querySelectorAll('.chapter-nav a').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const slideIndex = parseInt(this.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+            });
+        });
+        
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCounter();
+            initializeSelectionTable();
+        });
+    </script>
+</body>
+</html>
